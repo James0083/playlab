@@ -1,0 +1,122 @@
+/* 줄넘기 전용 스타일. 색은 엔진의 --mg-* 변수, 장면 색은 Scene.tsx에 있다 */
+
+/* 장면: 하늘 아래 운동장 */
+:root {
+  --jr-sky: #d6ecf7;
+  --jr-ground: #e3c9a0;
+  --jr-ground-dark: #cfae7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --jr-sky: #27384d;
+    --jr-ground: #4f4030;
+    --jr-ground-dark: #3d3224;
+  }
+}
+
+/* 빠르게 연타하는 동안 확대·당겨서 새로고침으로 입력이 새지 않게 한다 */
+body {
+  overscroll-behavior: none;
+}
+
+.jr-field {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 66vh;
+  min-height: 420px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  /* 위쪽 85%는 하늘, 아래는 운동장 */
+  background: linear-gradient(
+    to bottom,
+    var(--jr-sky) 0 86%,
+    var(--jr-ground) 86%,
+    var(--jr-ground-dark) 100%
+  );
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 가로 화면에서는 높이를 화면에 맞춰 스크롤이 생기지 않게 한다 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .jr-field {
+    height: calc(100vh - 80px);
+    min-height: 0;
+  }
+}
+.jr-field-playing {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.jr-scene {
+  width: 100%;
+  height: 100%;
+}
+
+/* 플레이 중 안내: 넘은 횟수·배율, 판정 문구 */
+.jr-hud {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.jr-count {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--mg-surface);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.jr-count b {
+  color: var(--mg-accent);
+}
+.jr-judge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--mg-surface);
+  font-size: 20px;
+  font-weight: 800;
+  animation: jr-pop 0.35s ease-out;
+}
+.jr-judge-PERFECT {
+  color: var(--mg-accent);
+}
+.jr-judge-GOOD {
+  color: var(--mg-muted);
+}
+
+.jr-advice {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes jr-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-judge {
+    animation: none;
+  }
+}

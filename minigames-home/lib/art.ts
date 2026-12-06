@@ -50,6 +50,15 @@ export const GAME_ART: Readonly<Record<string, string>> = {
   <path d="M10 60c4-10 18-16 34-14 8 1 8 8 0 10-10 2-20 4-26 8z" fill="#fbf7ee" stroke="#c9bfa8" stroke-width="1.5"/>
   <rect x="6" y="54" width="14" height="10" rx="4" fill="#3d5a99"/>
 </svg>`,
+  jumprope: `<svg ${VIEWBOX}>
+  <path d="M12 30Q32 78 52 30" fill="none" stroke="#e2574c" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="26" y="20" width="12" height="26" rx="5" fill="#f0c32a"/>
+  <circle cx="32" cy="12" r="8" fill="#f2c9a0"/>
+  <path d="M24 12c0-8 5-11 8-11s8 3 8 11c-3-4-5-5-8-5s-5 1-8 5z" fill="#3a2a22"/>
+  <rect x="27" y="44" width="4.5" height="12" rx="2" fill="#3d5a99"/>
+  <rect x="32.5" y="44" width="4.5" height="12" rx="2" fill="#3d5a99"/>
+  <circle cx="12" cy="30" r="3.5" fill="#f2c9a0"/><circle cx="52" cy="30" r="3.5" fill="#f2c9a0"/>
+</svg>`,
 };
 
 /** 카드에 넣을 그림. 그림이 없는 게임은 이모지 */

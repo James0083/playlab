@@ -58,4 +58,12 @@ export const GAMES: Game[] = [
     origin: 'https://game-jegi.pages.dev',
     status: 'coming-soon',
   },
+  {
+    slug: 'jumprope',
+    name: '줄넘기',
+    emoji: '🪢',
+    description: '줄이 발에 닿기 직전에 탭, 걸리면 끝',
+    origin: 'https://game-jumprope.pages.dev',
+    status: 'coming-soon',
+  },
 ];
